@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body>
+
+<h2>User Registration Form</h2>
+
+<form id="registerForm">
+
+    Full Name:
+    <input type="text" id="name">
+    <br><br>
+
+    Username:
+    <input type="text" id="username">
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <br><br>
+
+    Password:
+    <input type="password" id="password">
+    <br><br>
+
+    Confirm Password:
+    <input type="password" id="confirm">
+    <br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let msg = document.getElementById("message");
+
+    if (!name || !username || !email || !password || !confirm) {
+        msg.innerHTML = "All fields are required";
+    }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.innerHTML = "Enter a valid email address";
+    }
+    else if (password !== confirm) {
+        msg.innerHTML = "Passwords do not match";
+    }
+    else {
+        msg.innerHTML = "Registration Successful!";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
